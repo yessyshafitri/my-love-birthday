@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Ganti warna tema di sini */
+@theme {
+  --color-primary: #dc143c;
+  --color-deep: #920022;
+  --color-pink: #ffc0cb;
+  --color-soft: #ffecee;
+  --color-surface: #fffbff;
+  --color-ink: #281717;
+  --color-muted: #574141;
+  --color-line: #debfbf;
+  --font-display: "Playfair Display Variable", serif;
+  --font-sans: "Raleway Variable", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+section[id] { scroll-margin-top: 6.5rem; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-95 disabled:opacity-60 cursor-pointer;
+}
+
+@layer components {
+  .btn-primary { @apply btn bg-primary text-white hover:bg-deep; }
+  .btn-soft { @apply btn bg-pink text-ink hover:brightness-95; }
+  .field { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-base text-ink focus:border-primary focus:outline-2 focus:outline-primary/30; }
+  .card { @apply rounded-3xl border border-line bg-surface p-5 shadow-md; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-widest text-deep; }
+  .title { @apply font-display text-[28px] font-semibold leading-9 text-balance; }
+}
+
+/* Partikel love & mawar */
+.particle { position: absolute; top: 0; font-size: 1.4rem; opacity: 0; user-select: none; animation: float var(--dur) linear var(--delay) infinite; }
+@keyframes float {
+  0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+  12%, 88% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) rotate(24deg); opacity: 0; }
+}
+
+/* Animasi muncul saat di-scroll */
+.reveal { opacity: 0; transform: translateY(28px) scale(0.97); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--reveal-delay, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Amplop & kado */
+.wiggle { animation: wiggle 2.8s ease-in-out infinite; }
+@keyframes wiggle { 0%, 70%, 100% { transform: rotate(0); } 76% { transform: rotate(-3deg); } 82% { transform: rotate(3deg); } 88% { transform: rotate(-2deg); } }
+.env-flap, .gift-lid { transform-box: fill-box; transition: transform 0.6s ease; }
+.env-flap { transform-origin: top; }
+.is-opening .env-flap { transform: scaleY(-1); }
+.is-opening .env-seal { opacity: 0; transition: opacity 0.2s; }
+.is-opening .gift-lid { transform: translateY(-38px) rotate(-12deg); }
+.pop-in { animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+dialog { margin: auto; }
+dialog::backdrop { background: rgb(40 23 23 / 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .particle { display: none; }
+  .wiggle, .pop-in { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

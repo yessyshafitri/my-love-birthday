@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Semua teks yang bisa diedit admin (hanya 1 baris, id = 1)
+model Content {
+  id              Int      @id @default(1)
+  greetingTitle   String?  @map("greeting_title")
+  greetingBody    String?  @map("greeting_body")
+  letterTitle     String?  @map("letter_title")
+  letterBody      String?  @map("letter_body")
+  letterSignature String?  @map("letter_signature")
+  giftCardText    String?  @map("gift_card_text")
+  musicTitle      String?  @map("music_title")
+  musicPath       String?  @map("music_path")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("content")
+}
+
+model Moment {
+  id          String   @id @default(uuid())
+  type        String // "photo" | "video"
+  title       String
+  description String
+  mediaPath   String   @map("media_path")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("moments")
+}
+
+// Pembatas percobaan login (anti tebak password)
+model LoginAttempt {
+  id        String   @id @default(uuid())
+  ipHash    String   @map("ip_hash")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([ipHash, createdAt])
+  @@index([createdAt])
+  @@map("login_attempts")
+}
