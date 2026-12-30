@@ -8,7 +8,6 @@ import { GiftSurprise, LetterSurprise } from "@/components/surprises";
 import { getRole } from "@/lib/auth";
 import { db, withRetry } from "@/lib/db";
 import { DEFAULT_SONG, DEFAULTS, type ContentKey } from "@/lib/defaults";
-import { signedUrls } from "@/lib/storage";
 
 export default async function Home() {
   const role = await getRole();
@@ -22,16 +21,14 @@ export default async function Home() {
     ]),
   );
   const text = (key: ContentKey) => row?.[key] || DEFAULTS[key];
-  const paths = moments.map((m) => m.mediaPath);
-  if (row?.musicPath) paths.push(row.musicPath);
-  const urls = await signedUrls(paths);
+  const mediaUrl = (path: string) => `/media/${path}`;
 
   const views: MomentView[] = moments.map((m) => ({
     id: m.id,
     type: m.type === "video" ? "video" : "photo",
     title: m.title,
     description: m.description,
-    url: urls[m.mediaPath] ?? null,
+    url: mediaUrl(m.mediaPath),
   }));
 
   return (
@@ -57,7 +54,7 @@ export default async function Home() {
             <Reveal>
               <p className="eyebrow">Special Letter</p>
               <h2 className="title">Klik Amplop Suratnya</h2>
-              <p className="mt-2 text-muted">Klik amplopnya sayangg ada surat spesial buat kamu dari aku.</p>
+              <p className="mt-2 text-muted">Ketuk amplop di bawah untuk membaca surat ulang tahun dariku.</p>
             </Reveal>
             <Reveal delay={120} className="w-full">
               <LetterSurprise title={text("letterTitle")} body={text("letterBody")} signature={text("letterSignature")} />
@@ -77,7 +74,7 @@ export default async function Home() {
             <Reveal>
               <p className="eyebrow">Kotak Kado</p>
               <h2 className="title">Buka Kado Spesialmu</h2>
-              <p className="mt-2 text-muted">Penasaran sama isinya? Klik kadonya sayangg.</p>
+              <p className="mt-2 text-muted">Klik kotak kado untuk membuka kartu ucapan dan buket mawar.</p>
             </Reveal>
             <Reveal delay={120} className="w-full">
               <GiftSurprise message={text("giftCardText")} />
@@ -94,7 +91,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <MusicBar src={(row?.musicPath && urls[row.musicPath]) || DEFAULT_SONG} title={row?.musicPath ? text("musicTitle") : DEFAULTS.musicTitle} isAdmin={isAdmin} />
+      <MusicBar src={row?.musicPath ? mediaUrl(row.musicPath) : DEFAULT_SONG} title={row?.musicPath ? text("musicTitle") : DEFAULTS.musicTitle} isAdmin={isAdmin} />
     </>
   );
 }

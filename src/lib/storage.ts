@@ -22,7 +22,13 @@ export async function createUploadUrl(path: string) {
   return data.signedUrl;
 }
 
-/** Link sementara (6 jam) supaya foto/video tidak bisa diakses publik. */
+export async function signedUrl(path: string) {
+  const { data, error } = await client().storage.from(BUCKET).createSignedUrl(path, 60 * 60);
+  if (error) throw error;
+  return data.signedUrl;
+}
+
+/** (tidak dipakai lagi oleh halaman utama) Link sementara (6 jam) supaya foto/video tidak bisa diakses publik. */
 export async function signedUrls(paths: string[]): Promise<Record<string, string>> {
   if (paths.length === 0) return {};
   try {

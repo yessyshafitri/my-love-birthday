@@ -88,7 +88,7 @@ function MomentCard({ moment, isAdmin }: { moment: MomentView; isAdmin: boolean 
       {!moment.url ? (
         <div className="grid h-48 place-items-center text-sm text-muted">Media belum bisa dimuat</div>
       ) : moment.type === "photo" ? (
-        <img src={moment.url} alt={moment.title} loading="lazy" className="max-h-[28rem] w-full object-cover" />
+        <img src={moment.url} alt={moment.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-pink/40 object-cover" />
       ) : (
         // Musik latar dijeda saat video diputar
         <video src={moment.url} controls playsInline preload="metadata" onPlay={stop} className="max-h-[28rem] w-full bg-black" />
